@@ -1,0 +1,16 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Science+Gothic:wght@100..900&display=swap');
+
+
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Science Gothic", sans-serif;
+}
+
+.app{
+  min-height: 100vh;
+  display: grid;
+  background: #e2d4ff;
+}
