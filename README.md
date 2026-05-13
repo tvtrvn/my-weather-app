@@ -316,7 +316,7 @@ OpenWeatherMap returns icon codes like `01d` (clear, day) or `10n` (rain, night)
 
             setWeatherData({
                 humidity: data.main.humidity,
-                windSpeed: data.wind.speed,
+                windSpeed: Math.round(data.wind.speed * 3.6),
                 temperature: Math.floor(data.main.temp),
                 location: data.name,
                 icon: icon
@@ -334,7 +334,7 @@ What it does, line by line:
 - Guards against an empty city name with a quick `alert`.
 - Builds the OpenWeatherMap URL using:
   - `q=${city}` — the user's input.
-  - `units=metric` — temperatures in Celsius, wind in m/s (the app labels it as km/h; see [Customizing](#customizing-the-app) to fix that).
+  - `units=metric` — temperatures in Celsius, wind in m/s (multiplied by `3.6` before display so the UI shows km/h).
   - `appid=${import.meta.env.VITE_APP_ID}` — reads the API key from `.env.local`.
 - Fetches the URL and parses the JSON response.
 - If the response is not OK (e.g. `404 city not found`), alerts the user with the API's error message.
@@ -419,9 +419,6 @@ Flat ESLint config (ESLint 9 style) that:
 A few easy improvements you can make:
 
 - **Default city.** Change `search("Toronto")` inside `useEffect` in `Weather.jsx` to any city you like.
-- **Units.** OpenWeatherMap's `units=metric` returns wind in **m/s**, but the UI labels it `Km/h`. Either:
-  - Multiply `data.wind.speed` by `3.6` before storing it, or
-  - Change the label to `m/s`.
 - **Fahrenheit.** Swap `units=metric` for `units=imperial` and update the `°C` label.
 - **Press Enter to search.** Add `onKeyDown={(e) => e.key === 'Enter' && search(inputRef.current.value)}` to the `<input>`.
 - **Port.** Change `server.port` in `vite.config.js` if `5500` is already in use.
